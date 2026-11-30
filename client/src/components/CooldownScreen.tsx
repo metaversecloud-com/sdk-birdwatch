@@ -70,9 +70,6 @@ export const CooldownScreen = ({ onOpenFieldGuide, onReady }: Props) => {
           <div className="grid gap-2">
             {spotsToTry.map((s) => (
               <div key={s.assetId} className="bw-card flex items-center gap-2 p-2">
-                <div className="" aria-hidden="true">
-                  🌲
-                </div>
                 <div className="flex-1">
                   <strong>{s.label}</strong>
                 </div>

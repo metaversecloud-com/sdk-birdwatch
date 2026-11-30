@@ -181,7 +181,7 @@ export const AdminSettingsPanel = ({ onBack, onRefresh }: { onBack?: () => void;
             Reset World Bird Count
           </button>
         ) : (
-          <div className="flex gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <button className="bw-btn-outline" onClick={() => setConfirmReset(false)}>
               Keep Count
             </button>
