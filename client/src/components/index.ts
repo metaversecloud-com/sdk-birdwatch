@@ -13,6 +13,7 @@ export { FieldGuideTab } from "./FieldGuideTab";
 export { BirdProfile } from "./BirdProfile";
 export { BirdPage } from "./BirdPage";
 export { HowToPlayModal } from "./HowToPlayModal";
+export { HowToIconButton } from "./HowToIconButton";
 export { LeaderboardTab } from "./LeaderboardTab";
 export { BadgesTab } from "./BadgesTab";
 export { AdminSettingsPanel } from "./AdminSettingsPanel";

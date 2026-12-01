@@ -7,21 +7,28 @@ import { GlobalStateContext } from "@/context/GlobalContext";
 import howToImage from "@/assets/howTo.png";
 
 /**
- * How to Play image, shown once on the player's first open of Birdwatch in this world.
- * Rendered by every drawer, since a player may click a bird spot before the key asset.
+ * How to Play image. Opens on its own once, on the player's first open of Birdwatch in this world,
+ * and again whenever `open` is set (the "?" header button).
+ * Rendered by PageContainer so every drawer has it, since a player may click a bird spot before the key asset.
  */
-export const HowToPlayModal = () => {
+export const HowToPlayModal = ({ open = false, onClose }: { open?: boolean; onClose?: () => void }) => {
   const { gameState } = useContext(GlobalStateContext);
   const [dismissed, setDismissed] = useState(false);
-  const isOpen = Boolean(gameState?.showInstructions) && !dismissed;
+  const isOpen = open || (Boolean(gameState?.showInstructions) && !dismissed);
+
+  const close = () => {
+    setDismissed(true);
+    onClose?.();
+  };
 
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDismissed(true);
+      if (e.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -32,10 +39,10 @@ export const HowToPlayModal = () => {
       role="dialog"
       aria-modal="true"
       aria-label="How to play Birdwatch"
-      onClick={() => setDismissed(true)}
+      onClick={close}
     >
       <div className="bw-modal bw-howto" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="bw-modal__close" onClick={() => setDismissed(true)} aria-label="Close">
+        <button type="button" className="bw-modal__close" onClick={close} aria-label="Close">
           ✕
         </button>
         <img
@@ -43,9 +50,6 @@ export const HowToPlayModal = () => {
           src={howToImage}
           alt="How to play Birdwatch: visit bird spots, identify the bird from three choices, and fill your Field Guide."
         />
-        <button type="button" className="bw-btn-primary mt-3" onClick={() => setDismissed(true)}>
-          Let's Go Birding!
-        </button>
       </div>
     </div>
   );

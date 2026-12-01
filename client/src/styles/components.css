@@ -212,6 +212,17 @@ body {
   text-decoration: none;
 }
 
+.bw-btn-icon {
+  background: transparent;
+  color: var(--bw-ink);
+  border: 2px solid var(--bw-ink);
+  border-radius: 50%;
+  cursor: pointer;
+  width: 30px;
+  aspect-ratio: 1;
+  line-height: 1;
+}
+
 .bw-btn-ghost {
   background: transparent;
   color: var(--bw-ink);

@@ -9,7 +9,6 @@ import {
   BirdPage,
   AdminSettingsPanel,
   MysteryBirdTab,
-  HowToPlayModal,
 } from "@/components";
 
 // context
@@ -93,7 +92,6 @@ export const Home = () => {
       {tab === "fg" && <FieldGuideTab onOpenBird={openBirdPage} />}
       {tab === "mb" && <MysteryBirdTab />}
       {openBird && <BirdPage bird={openBird} onClose={() => setOpenBird(null)} />}
-      <HowToPlayModal />
     </PageContainer>
   );
 };
