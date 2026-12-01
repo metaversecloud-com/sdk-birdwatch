@@ -3,7 +3,8 @@ import { useContext, useEffect, useState } from "react";
 // context
 import { GlobalStateContext } from "@/context/GlobalContext";
 
-const INSTRUCTIONS_IMAGE_URL = "https://sdk-instructions.s3.us-east-1.amazonaws.com/Birdwatch-instructions.png";
+// assets
+import howToImage from "@/assets/howTo.png";
 
 /**
  * How to Play image, shown once on the player's first open of Birdwatch in this world.
@@ -39,7 +40,7 @@ export const HowToPlayModal = () => {
         </button>
         <img
           className="bw-howto__image"
-          src={INSTRUCTIONS_IMAGE_URL}
+          src={howToImage}
           alt="How to play Birdwatch: visit bird spots, identify the bird from three choices, and fill your Field Guide."
         />
         <button type="button" className="bw-btn-primary mt-3" onClick={() => setDismissed(true)}>

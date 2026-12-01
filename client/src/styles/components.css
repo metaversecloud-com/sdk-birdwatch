@@ -53,9 +53,6 @@ body {
   background: var(--bw-warn-soft);
   border: 1px solid color-mix(in srgb, var(--bw-warn) 25%, transparent);
 }
-.bw-card--repeat {
-  background: var(--bw-sky);
-}
 
 /* Info banner (badge earned, +1 to Bird Count, repeat sighting counter). */
 .bw-info-banner {
@@ -375,18 +372,16 @@ body {
   width: 100%;
 }
 .bw-choice:hover:not(:disabled) {
-  background: var(--bw-snow);
+  border-color: var(--bw-warn);
+  background: var(--bw-warn-soft);
 }
 .bw-choice:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
 .bw-choice--selected {
-  border-color: var(--bw-primary);
-  background: var(--bw-primary-soft);
-}
-.bw-choice--selected:hover {
-  background: var(--bw-primary-soft);
+  border-color: var(--bw-warn);
+  background: var(--bw-warn-soft);
 }
 /* Selected choice stays at full opacity even while the whole card is disabled,
    so the clicked option reads as "this is my answer, we're checking it." */
@@ -571,6 +566,8 @@ body {
   padding: 1.25rem 1rem 1rem;
   max-width: 420px;
   width: 100%;
+  max-height: 98vh;
+  overflow-y: auto;
   animation: bw-fade-in 0.14s ease-out;
 }
 .bw-modal__close {
@@ -591,13 +588,12 @@ body {
   color: var(--bw-ink);
 }
 .bw-howto {
-  padding-top: 2.5rem;
+  padding: 0;
 }
 .bw-howto__image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--bw-radius-lg);
 }
 
 @keyframes bw-fade-in {

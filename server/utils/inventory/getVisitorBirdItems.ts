@@ -5,7 +5,6 @@ export interface VisitorBirdItem {
   id: string;
   name: string;
   birdId?: string;
-  icon: string;
   /** Times this bird has been correctly identified (one unit granted per correct ID). */
   quantity: number;
 }
@@ -33,7 +32,6 @@ export const getVisitorBirdItems = (visitor: IVisitor): Record<string, VisitorBi
     const { id, item, quantity } = vi;
     const name = item?.name;
     const type = item?.type;
-    const icon = item?.image_url;
     const metadata = (item?.metadata as Record<string, unknown> | null | undefined) || undefined;
 
     if (type === "BADGE") continue;
@@ -44,7 +42,7 @@ export const getVisitorBirdItems = (visitor: IVisitor): Record<string, VisitorBi
     const birdId = metaBirdId || (typeof name === "string" ? nameToBirdId[name.trim().toLowerCase()] : undefined);
     if (!birdId) continue;
 
-    result[birdId] = { id, name: name || "", birdId, icon: icon || "", quantity: quantity || 0 };
+    result[birdId] = { id, name: name || "", birdId, quantity: quantity || 0 };
   }
   return result;
 };

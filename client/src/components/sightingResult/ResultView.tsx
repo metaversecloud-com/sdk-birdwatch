@@ -43,11 +43,7 @@ export const ResultView = ({ result, onDone, onCooldownReady, onOpenFieldGuide, 
     <div className="flex flex-col gap-3">
       <ResultBanner kind="correct" message="Correct! You got it." />
 
-      <div
-        className={`bw-card flex flex-col items-center gap-2 text-center ${
-          isNew ? "bw-card--new-species" : "bw-card--repeat"
-        }`}
-      >
+      <div className={`bw-card flex flex-col items-center gap-2 text-center ${isNew ? "bw-card--new-species" : ""}`}>
         {isNew && <span className="bw-chip bw-chip--new">NEW BIRD!</span>}
         <BirdToken birdId={b.id} rarity={b.rarity} src={discoveredBirdImage(b.id)} size="lg" />
         <h2 className="m-0">{b.name}</h2>
