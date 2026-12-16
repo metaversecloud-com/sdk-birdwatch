@@ -9,7 +9,7 @@ terraform {
     organization = "topia-mgmt"
 
     workspaces {
-      name = "sdk-ai-boilerplate"
+      name = "sdk-birdwatch"
     }
   }
 }
